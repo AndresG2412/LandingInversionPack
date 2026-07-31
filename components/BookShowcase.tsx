@@ -4,6 +4,14 @@ import { motion } from "framer-motion";
 import { BookOpen, MessageCircle, TrendingUp, Globe, Target, Zap } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTilt } from "@/hooks/useTilt";
+import Image from "next/image";
+
+import Libro1 from "./images/Libro1.webp";
+import Libro2 from "./images/Libro2.webp";
+import Libro3 from "./images/Libro3.webp";
+import Libro4 from "./images/Libro4.webp";
+import Libro5 from "./images/Libro5.webp";
+import Libro6 from "./images/Libro6.webp";
 
 interface Book {
   id: number;
@@ -13,6 +21,7 @@ interface Book {
   icon: ComponentType<{ className?: string }>;
   color: string;
   bgGlow: string;
+  image: any;
 }
 
 const books: Book[] = [
@@ -24,6 +33,7 @@ const books: Book[] = [
     icon: Target,
     color: "from-neon-cyan to-cyan-400",
     bgGlow: "rgba(0, 240, 255, 0.08)",
+    image: Libro1,
   },
   {
     id: 2,
@@ -33,6 +43,7 @@ const books: Book[] = [
     icon: Zap,
     color: "from-yellow-400 to-orange-500",
     bgGlow: "rgba(250, 204, 21, 0.08)",
+    image: Libro2,
   },
   {
     id: 3,
@@ -42,6 +53,7 @@ const books: Book[] = [
     icon: MessageCircle,
     color: "from-green-400 to-emerald-500",
     bgGlow: "rgba(74, 222, 128, 0.08)",
+    image: Libro3,
   },
   {
     id: 4,
@@ -51,6 +63,7 @@ const books: Book[] = [
     icon: Globe,
     color: "from-blue-400 to-indigo-500",
     bgGlow: "rgba(96, 165, 250, 0.08)",
+    image: Libro4,
   },
   {
     id: 5,
@@ -60,6 +73,7 @@ const books: Book[] = [
     icon: BookOpen,
     color: "from-purple-400 to-pink-500",
     bgGlow: "rgba(192, 132, 252, 0.08)",
+    image: Libro5,
   },
   {
     id: 6,
@@ -69,6 +83,7 @@ const books: Book[] = [
     icon: TrendingUp,
     color: "from-neon-green to-emerald-400",
     bgGlow: "rgba(0, 255, 135, 0.08)",
+    image: Libro6,
   },
 ];
 
@@ -148,23 +163,20 @@ function BookCard({ book, index }: { book: Book; index: number }) {
           className={`absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r ${book.color} opacity-30 group-hover:opacity-80 transition-opacity duration-500`}
         />
 
-        {/* Book Image Placeholder */}
+        {/* Book Image */}
         <div
           className="relative w-full aspect-[3/4] rounded-xl mb-5 overflow-hidden border border-white/[0.06] group-hover:border-white/[0.12] transition-colors duration-500"
           style={{
             background: `linear-gradient(135deg, ${book.bgGlow}, transparent)`,
           }}
         >
-          {/* PLACEHOLDER: Imagen de Portada del Libro ${book.id} (600x800px) - Reemplazar src por tu ruta */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-            <book.icon className="w-12 h-12 mb-3 text-gray-700" />
-            <span className="text-[10px] text-gray-600 font-mono uppercase tracking-wider">
-              PLACEHOLDER LIBRO {book.id}
-            </span>
-            <span className="text-[10px] text-gray-700 font-mono mt-1">
-              600x800px
-            </span>
-          </div>
+          <Image
+            src={book.image}
+            alt={`Portada de ${book.title}`}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 75vw, (max-width: 1024px) 50vw, 33vw"
+          />
           {/* Decorative shine */}
           <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-gradient-to-bl from-white/5 to-transparent rounded-bl-3xl" />
         </div>

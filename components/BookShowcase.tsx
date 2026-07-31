@@ -104,7 +104,7 @@ export default function BookShowcase() {
         </motion.div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="flex overflow-x-auto gap-4 sm:gap-6 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible scrollbar-hide snap-x snap-mandatory pb-2 lg:pb-0">
           {books.map((book, i) => (
             <BookCard key={book.id} book={book} index={i} />
           ))}
@@ -131,7 +131,7 @@ function BookCard({ book, index }: { book: Book; index: number }) {
       style={style}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative group cursor-default"
+      className="relative group cursor-default flex-shrink-0 w-[75vw] max-w-[280px] sm:w-[calc(50%-12px)] sm:max-w-[340px] snap-start lg:w-auto lg:max-w-none"
     >
       <div
         className="card-dark p-6 sm:p-7 h-full flex flex-col relative overflow-hidden"

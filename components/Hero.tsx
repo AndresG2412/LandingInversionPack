@@ -1,11 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, ShieldCheck, Zap, ArrowDown } from "lucide-react";
+import { ShoppingCart, ShieldCheck, Zap, ArrowDown, MessageCircle } from "lucide-react";
 
 export default function Hero() {
-  const handleCTA = () => {
-    {/* CONECTAR: Reemplazar por URL de Wompi o enlace de WhatsApp */}
+  const handleWhatsApp = () => {
     window.open("https://wa.me/573157870130?text=Hola%2C+quiero+el+Megapack+de+Ventas", "_blank");
   };
 
@@ -70,15 +69,28 @@ export default function Hero() {
           <span className="text-neon-green text-sm font-semibold">Acceso Instantáneo en PDF</span>
         </motion.div>
 
-        {/* CTA Button */}
+        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
+          className="flex flex-col sm:flex-row items-center gap-4"
         >
-          <button onClick={handleCTA} className="btn-primary text-lg !px-10 !py-4 animate-pulse-neon">
-            <Download className="w-5 h-5" />
-            ¡DESCARGAR EL PACK AHORA!
+          <a
+            href="https://checkout.wompi.co/l/Ha2K0I"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary text-lg !px-10 !py-4 animate-pulse-neon w-full sm:w-auto"
+          >
+            <ShoppingCart className="w-5 h-5" />
+            Comprar Ahora
+          </a>
+          <button
+            onClick={handleWhatsApp}
+            className="btn-whatsapp text-lg !px-10 !py-4 w-full sm:w-auto"
+          >
+            <MessageCircle className="w-5 h-5" />
+            WhatsApp
           </button>
         </motion.div>
 

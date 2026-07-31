@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, ShieldCheck, Zap, Heart, ArrowRight } from "lucide-react";
+import { ShoppingCart, ShieldCheck, Zap, Heart, ArrowRight, MessageCircle } from "lucide-react";
 import PaymentBadges from "./PaymentBadges";
 
 export default function Footer() {
-  const handleCTA = () => {
-    {/* CONECTAR: Reemplazar por URL de Wompi o enlace de WhatsApp */}
+  const handleWhatsApp = () => {
     window.open("https://wa.me/573157870130?text=Hola%2C+quiero+el+Megapack+de+Ventas", "_blank");
   };
 
@@ -37,17 +36,30 @@ export default function Footer() {
             competencia te gane la partida.
           </p>
 
-          {/* CTA Button */}
-          <motion.button
-            onClick={handleCTA}
-            className="btn-primary text-lg !px-12 !py-5 animate-pulse-neon inline-flex items-center gap-2"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <Download className="w-5 h-5" />
-            ¡DESCARGAR EL PACK AHORA!
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </motion.button>
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <motion.a
+              href="https://checkout.wompi.co/l/Ha2K0I"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary text-lg !px-12 !py-5 animate-pulse-neon inline-flex items-center gap-2 w-full sm:w-auto"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <ShoppingCart className="w-5 h-5" />
+              Comprar Ahora
+              <ArrowRight className="w-5 h-5" />
+            </motion.a>
+            <motion.button
+              onClick={handleWhatsApp}
+              className="btn-whatsapp text-lg !px-12 !py-5 inline-flex items-center gap-2 w-full sm:w-auto"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <MessageCircle className="w-5 h-5" />
+              WhatsApp
+            </motion.button>
+          </div>
 
           {/* Subtext */}
           <p className="text-gray-500 text-xs mt-4 flex items-center justify-center gap-1">

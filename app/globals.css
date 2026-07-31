@@ -126,6 +126,45 @@ body {
     transform: translateY(0);
   }
 
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.025em;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-whatsapp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(37, 211, 102, 0.5), 0 0 100px rgba(37, 211, 102, 0.2);
+  }
+  .btn-whatsapp:hover::after {
+    opacity: 1;
+  }
+  .btn-whatsapp:active {
+    transform: translateY(0);
+  }
+
   .btn-outline {
     display: inline-flex;
     align-items: center;
@@ -203,4 +242,12 @@ body {
     linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

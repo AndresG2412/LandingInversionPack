@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X, ShoppingCart, MessageCircle } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Los Libros", href: "#libros" },
@@ -22,8 +22,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleCTA = () => {
-    {/* CONECTAR: Reemplazar por URL de Wompi o enlace de WhatsApp */}
+  const handleWhatsApp = () => {
     window.open("https://wa.me/573157870130?text=Hola%2C+quiero+el+Megapack+de+Ventas", "_blank");
   };
 
@@ -62,10 +61,24 @@ export default function Navbar() {
                 <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-neon-cyan group-hover:w-full transition-all duration-300" />
               </a>
             ))}
-            <button onClick={handleCTA} className="btn-primary text-sm !py-2.5 !px-5">
-              <Download className="w-4 h-4" />
-              Descargar Ahora
-            </button>
+            <div className="flex items-center gap-2">
+              <a
+                href="https://checkout.wompi.co/l/Ha2K0I"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary text-xs !py-2 !px-3 xl:text-sm xl:!py-2.5 xl:!px-5 flex items-center gap-1.5"
+              >
+                <ShoppingCart className="w-3.5 h-3.5" />
+                Comprar Ahora
+              </a>
+              <button
+                onClick={handleWhatsApp}
+                className="btn-whatsapp text-xs !py-2 !px-3 xl:text-sm xl:!py-2.5 xl:!px-5 flex items-center gap-1.5"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp
+              </button>
+            </div>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -100,16 +113,28 @@ export default function Navbar() {
                   {item.label}
                 </a>
               ))}
-              <button
-                onClick={() => {
-                  setMobileOpen(false);
-                  handleCTA();
-                }}
-                className="btn-primary w-full !py-3 text-sm"
-              >
-                <Download className="w-4 h-4" />
-                Descargar Ahora
-              </button>
+              <div className="space-y-2 pt-2">
+                <a
+                  href="https://checkout.wompi.co/l/Ha2K0I"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-primary w-full !py-3 text-sm flex items-center justify-center gap-2"
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  Comprar Ahora
+                </a>
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    handleWhatsApp();
+                  }}
+                  className="btn-whatsapp w-full !py-3 text-sm flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp
+                </button>
+              </div>
             </div>
           </motion.div>
         )}

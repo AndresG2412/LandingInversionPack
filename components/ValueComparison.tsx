@@ -1,11 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, X, Sparkles, ShieldCheck } from "lucide-react";
+import { Check, X, Sparkles, ShieldCheck, ShoppingCart, MessageCircle } from "lucide-react";
 
 export default function ValueComparison() {
-  const handleCTA = () => {
-    {/* CONECTAR: Reemplazar por URL de Wompi o enlace de WhatsApp */}
+  const handleWhatsApp = () => {
     window.open("https://wa.me/573157870130?text=Hola%2C+quiero+el+Megapack+de+Ventas", "_blank");
   };
 
@@ -119,9 +118,24 @@ export default function ValueComparison() {
               </p>
             </div>
 
-            <button onClick={handleCTA} className="btn-primary w-full mt-6 animate-pulse-neon">
-              ¡LO QUIERO AHORA!
-            </button>
+            <div className="space-y-3 mt-6">
+              <a
+                href="https://checkout.wompi.co/l/Ha2K0I"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary w-full animate-pulse-neon flex items-center justify-center gap-2"
+              >
+                <ShoppingCart className="w-4 h-4" />
+                Comprar Ahora
+              </a>
+              <button
+                onClick={handleWhatsApp}
+                className="btn-whatsapp w-full flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp
+              </button>
+            </div>
           </motion.div>
         </div>
       </div>

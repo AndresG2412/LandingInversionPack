@@ -6,6 +6,7 @@ import { Menu, X, ShoppingCart, MessageCircle } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Los Libros", href: "#libros" },
+  { label: "Entrega", href: "#entrega" },
   { label: "Oferta", href: "#oferta" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -96,11 +97,11 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden overflow-hidden bg-deep-elevated/95 backdrop-blur-xl border-t border-white/[0.04]"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden bg-deep-elevated border-t border-white/[0.04]"
           >
             <div className="px-4 py-4 space-y-3">
               {NAV_ITEMS.map((item) => (

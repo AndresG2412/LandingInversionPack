@@ -3,6 +3,7 @@
 import React, { Suspense } from "react";
 
 const BookShowcase = React.lazy(() => import("./BookShowcase"));
+const DeliverySection = React.lazy(() => import("./DeliverySection"));
 const ValueComparison = React.lazy(() => import("./ValueComparison"));
 const FAQ = React.lazy(() => import("./FAQ"));
 const Footer = React.lazy(() => import("./Footer"));
@@ -16,6 +17,7 @@ export default function LazySections() {
   return (
     <Suspense fallback={<SectionFallback />}>
       <BookShowcase />
+      <DeliverySection />
       <ValueComparison />
       <FAQ />
       <Footer />

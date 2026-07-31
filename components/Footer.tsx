@@ -16,7 +16,7 @@ export default function Footer() {
 
       {/* Background orbs */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-neon-green/[0.04] blur-[100px]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] sm:w-[600px] sm:h-[300px] rounded-full bg-neon-green/[0.04] blur-[50px] sm:blur-[100px]" />
       </div>
 
       <div className="section-container relative z-10 !pb-10">

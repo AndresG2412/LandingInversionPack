@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { MouseEvent } from "react";
 
@@ -14,6 +14,11 @@ interface UseTiltOptions {
 export function useTilt<T extends HTMLElement>(options: UseTiltOptions = {}) {
   const { maxTilt = 10, perspective = 1000, scale = 1.03, speed = 500 } = options;
   const ref = useRef<T>(null);
+  const [supportsHover, setSupportsHover] = useState(false);
+
+  useEffect(() => {
+    setSupportsHover(window.matchMedia("(hover: hover)").matches);
+  }, []);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -24,6 +29,7 @@ export function useTilt<T extends HTMLElement>(options: UseTiltOptions = {}) {
   const s = useSpring(scale, springConfig);
 
   function handleMouseMove(e: MouseEvent<HTMLElement>) {
+    if (!supportsHover) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -36,16 +42,14 @@ export function useTilt<T extends HTMLElement>(options: UseTiltOptions = {}) {
   }
 
   function handleMouseLeave() {
+    if (!supportsHover) return;
     x.set(0);
     y.set(0);
   }
 
-  const style = {
-    rotateX,
-    rotateY,
-    transformPerspective: perspective,
-    scale: s,
-  };
+  const style = supportsHover
+    ? { rotateX, rotateY, transformPerspective: perspective, scale: s }
+    : {};
 
   return { ref, style, handleMouseMove, handleMouseLeave };
 }

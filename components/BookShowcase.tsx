@@ -77,8 +77,8 @@ export default function BookShowcase() {
     <section id="libros" className="relative py-20 sm:py-28 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[400px] h-[400px] rounded-full bg-neon-cyan/[0.03] blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-neon-green/[0.03] blur-[120px]" />
+        <div className="absolute top-0 left-1/4 w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] rounded-full bg-neon-cyan/[0.03] blur-[60px] sm:blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] rounded-full bg-neon-green/[0.03] blur-[60px] sm:blur-[120px]" />
       </div>
 
       <div className="section-container relative z-10">

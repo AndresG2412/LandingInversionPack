@@ -17,9 +17,9 @@ export default function Hero() {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-grid">
       {/* Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full bg-neon-cyan/5 blur-[120px]" />
-        <div className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] rounded-full bg-neon-green/5 blur-[120px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-neon-cyan/[0.02] blur-[150px]" />
+        <div className="absolute top-1/4 -left-32 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-full bg-neon-cyan/5 blur-[60px] sm:blur-[120px]" />
+        <div className="absolute bottom-1/4 -right-32 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-full bg-neon-green/5 blur-[60px] sm:blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[800px] sm:h-[800px] rounded-full bg-neon-cyan/[0.02] blur-[80px] sm:blur-[150px]" />
       </div>
 
       <div className="section-container relative z-10 flex flex-col items-center text-center pt-20">
